@@ -3,8 +3,9 @@
 A static website for a class group. It shows the weekly timetable, the daily homework post, appointments, and downloadable lesson files.
 
 **Live site:** https://remodv.github.io
-**Version:** 26.12.18.23
-**Owner:** Reda Mohammed (رضا محمد), project owner and supervisor.
+**Version:** 27.01
+**Director:** Reda Mohammed (رضا محمد), project owner and supervisor.
+**Programmer:** Claude.
 
 ## Structure
 
@@ -40,7 +41,7 @@ Versions use the form `YY.MM.DD.N`. Each release updates the footer, the `?v=` q
 
 ## Release notes
 
-### 26.12.18.23 (stable)
+### 27.01 (stable)
 - Repository cleaned up: removed the Telegram bot, the SQL migration files, the end-to-end tests, and the unused workflows. The live database is unchanged.
 - Timetable print fits on one A4 page.
 - First visit no longer reloads the page after the service worker takes control.

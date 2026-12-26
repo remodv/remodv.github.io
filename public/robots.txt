@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://remodv.github.io/sitemap.xml
