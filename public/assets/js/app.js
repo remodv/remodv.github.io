@@ -69,9 +69,6 @@ const SCHEDULE = {
   الجمعة: ["لا يوجد", "لا يوجد", "لا يوجد", "لا يوجد", "لا يوجد", "لا يوجد"],
   السبت: ["لا يوجد", "لا يوجد", "لا يوجد", "لا يوجد", "لا يوجد", "لا يوجد"],
 };
-const SB_URL = "https://wdaajhruagxdbpslmnml.supabase.co";
-const SB_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndkYWFqaHJ1YWd4ZGJwc2xtbm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MzU3OTMsImV4cCI6MjEwNzExMTc5M30.8bltsKy5W8gd0fAoVE1Ftdo1wTW-rBjHLcTlPwh7qtU";
 const DAYS = [
   "الأحد",
   "الاثنين",
@@ -821,7 +818,9 @@ async function mgrCall(fn, body, okStatus, okMsg) {
       exitAdmin();
     } else
       toast(
-        res === "duplicate"
+        res === "not_found"
+          ? "السجل غير موجود، ربما حُذف مسبقاً"
+          : res === "duplicate"
           ? "هذا الاسم موجود مسبقاً"
           : res === "locked"
             ? "محاولات كثيرة، حاول بعد 5 دقائق"

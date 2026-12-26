@@ -9,7 +9,7 @@ const RPC = {
   roles: { label: "منصب", save: "admin_save_role", del: "admin_delete_role" },
   pubs: { label: "ناشر", save: "admin_save_supervisor", del: "admin_delete_supervisor" }
 };
-const MSG = { saved: "تم الحفظ", deleted: "تم الحذف", duplicate: "هذا الاسم موجود مسبقاً", wrong: "ليست لديك صلاحية", locked: "محاولات كثيرة، حاول لاحقاً", bad_data: "البيانات غير صالحة" };
+const MSG = { saved: "تم الحفظ", deleted: "تم الحذف", not_found: "السجل غير موجود، ربما حُذف مسبقاً", duplicate: "هذا الاسم موجود مسبقاً", wrong: "ليست لديك صلاحية", locked: "محاولات كثيرة، حاول لاحقاً", bad_data: "البيانات غير صالحة" };
 
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: "wj-admin-auth", persistSession: true, autoRefreshToken: true } });

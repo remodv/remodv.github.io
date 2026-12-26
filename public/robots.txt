@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wj.rmsup.site/sitemap.xml
+Sitemap: https://remodv.github.io/sitemap.xml

@@ -36,3 +36,7 @@ Thumbs.db
 .idea/
 .vscode/
 !.vscode/extensions.json
+
+# Local work files (never commit)
+RES.md
+PLAN.md

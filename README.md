@@ -1,106 +1,54 @@
 # Wajibat Bacher (واجبات باچر)
 
-**Wajibat Bacher** is a static website and Telegram bot built for a class group. It helps students view the weekly timetable, prepare the daily homework post, check appointments, and download lesson files. The live site is **https://wj.rmsup.site**.
+A static website for a class group. It shows the weekly timetable, the daily homework post, appointments, and downloadable lesson files.
 
-**Reda Mohammed (رضا محمد)** is the project owner, mentor, and supervisor. He defines the features and decides what the project needs. **Claude** (an AI model by Anthropic) is the programmer who writes and maintains the code in this repository.
+**Live site:** https://remodv.github.io
+**Version:** 26.12.18.23
+**Owner:** Reda Mohammed (رضا محمد), project owner and supervisor.
 
-Version: **26.12.18.23**
+## Structure
 
----
+- `public/`: the website, served by GitHub Pages.
+- `.github/workflows/`: `pages.yml` deploys the site, `quality.yml` checks JavaScript syntax.
 
-## What it does
+## Data
 
-- **Post generator.** Builds the daily homework post in the Telegram message style, with the timetable, homework, exams, and contact details.
-- **Printable timetable.** A weekly timetable page that prints on one A4 page.
-- **Appointments.** Lists upcoming and past appointments.
-- **Files page.** Public list of lesson files in folders, with a PDF preview.
-- **Admin area.** A protected page where I manage the schedule, subjects, roles, supervisors, appointments, and files. Only one admin account can write data.
-- **Telegram files bot.** Lets students browse folders and receive files in Telegram.
-
-## Repository layout
-
-```
-.
-├── .github/workflows/   Deployment (GitHub Pages) and quality checks
-├── bot/                 Telegram files bot, its tests, and Python requirements
-├── public/              The static website published to GitHub Pages
-│   ├── admin/           Admin area
-│   ├── assets/          CSS, JavaScript, and the printable timetable
-│   ├── files/           Public files page
-│   ├── fonts/           Self-hosted fonts
-│   └── images/          Icons and logo
-├── supabase/            SQL migrations and database setup notes
-│   └── checks/          Read-only and staging-only checks
-├── CHANGELOG.md         What changed in each version
-├── CONTRIBUTING.md      How to propose and test changes
-├── SECURITY.md          How to report a security problem
-└── pyproject.toml       Python lint and test settings
-```
-
-## Running the website locally
-
-The website is plain HTML, CSS, and JavaScript. It has no build step. Serve the `public/` folder with any static HTTP server, for example:
-
-```bash
-python3 -m http.server 8000 --directory public
-```
-
-Then open `http://localhost:8000/`. Do not open the files with `file://`, because the browser blocks some features in that mode.
-
-The website reads and writes data through Supabase. To use your own project, follow [`supabase/README.md`](supabase/README.md) first.
-
-## Running the Telegram bot
-
-See [`bot/README.md`](bot/README.md) for the full steps. In short:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r bot/requirements.txt
-export BOT_TOKEN=...            # from BotFather; never commit it
-export SUPABASE_URL=...         # your project URL
-export SUPABASE_ANON_KEY=...    # the public anon key; never a service_role key
-python bot/bot.py
-```
-
-## Tests and quality checks
-
-Run these before opening a pull request:
-
-```bash
-python -m pip install -r bot/requirements-dev.txt
-ruff check bot
-ruff format --check bot
-python -m pytest
-find public -name '*.js' -print0 | xargs -0 -n1 node --check
-```
-
-The same checks run automatically in GitHub Actions (`quality.yml`). The website is deployed only after these checks pass.
-
-## Deployment
-
-Pushing to `main` runs the quality checks and then publishes `public/` to GitHub Pages. The custom domain `wj.rmsup.site` is configured in the repository's Pages settings.
+The website reads and writes data through Supabase. The database is managed in the Supabase dashboard and is not stored in this repository. The anon key in `public/assets/js/config.js` is public by design. Service keys and database passwords are never stored here.
 
 ## Security
 
-- The Supabase key in `public/assets/js/config.js` is the **anon** key. It is public by design. The real protection comes from Row Level Security and the admin functions in the database.
-- Never commit a `service_role` key, a database password, or a bot token.
-- Read [SECURITY.md](SECURITY.md) to report a problem.
+To report a security problem, do not open a public issue. Contact the owner privately through the GitHub profile at github.com/remodv, and include the file, the steps to reproduce, and the expected impact.
 
-## Known limitations
+Protections in place:
 
-- The admin account is identified by one user ID in the database SQL and one in the frontend. Both must match. See `supabase/README.md`.
-- The PDF viewer uses PDF.js 4.10.38, loaded as an ES module from jsDelivr on the first preview, with eval disabled.
+- Admin writes are allowed only for the single admin account, checked in the database functions and policies, not only in the frontend.
+- Row Level Security is enabled on every table.
+- Secrets are never stored in this repository.
 
-## License
+Known open items:
 
-The code is licensed under the MIT License. See the [`LICENSE`](LICENSE) file. The lesson files uploaded to the files page are not covered by this license.
+- The PDF viewer uses PDF.js 4.10.38, loaded from jsDelivr on first preview.
+- The admin user ID appears in two places (SQL and the frontend), and both must match.
+
+Only the latest release receives security fixes.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Short version: branch from `main`, keep changes focused, run the checks above, and open a pull request.
+Open an issue before any change larger than a small fix. Do not change the website's design without the owner's approval, and never commit secrets. Test changes on desktop and on a phone-sized screen.
 
-## Credits
+Versions use the form `YY.MM.DD.N`. Each release updates the footer, the `?v=` queries, the service worker cache name, this file, `pyproject.toml`, and the release notes below.
 
-- **Reda Mohammed (رضا محمد):** project owner, mentor, and supervisor.
-- **Claude (Anthropic):** programmer, responsible for the code, tests, and documentation.
+## Release notes
+
+### 26.12.18.23 (stable)
+- Repository cleaned up: removed the Telegram bot, the SQL migration files, the end-to-end tests, and the unused workflows. The live database is unchanged.
+- Timetable print fits on one A4 page.
+- First visit no longer reloads the page after the service worker takes control.
+- Timetable saving inserts a missing day row.
+- Admin delete functions return `not_found` when the record does not exist.
+
+Older releases are listed as Git tags on GitHub.
+
+## Licence
+
+MIT. See `LICENSE`. Lesson files uploaded to the files page are not covered by the licence.
