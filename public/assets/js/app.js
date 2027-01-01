@@ -195,7 +195,7 @@ function render() {
     cur === 1 ? "الرئيسية" : cur === 6 ? "منشور جديد" : "السابق",
   );
   prev.onclick = () =>
-    cur === 1 ? view("home") : cur === 6 ? location.reload() : go(cur - 1);
+    cur === 1 ? view("home") : cur === 6 ? wjNewPost() : go(cur - 1);
   if (cur < 5) {
     next.replaceChildren("التالي", ic("arrow_back"));
     next.onclick = () => go(cur + 1);
@@ -794,8 +794,8 @@ function mgrSave(r) {
   }
   return mgrCall(MGR[mgrTab].save, body, "saved", "تم الحفظ");
 }
-function mgrDelete(r) {
-  if (!confirm(`حذف "${r.name}"؟`)) return;
+async function mgrDelete(r) {
+  if (!(await wjAsk(`حذف "${r.name}"؟`))) return;
   return mgrCall(
     MGR[mgrTab].del,
     { pw: adminPw, p_id: r.id },
@@ -898,7 +898,7 @@ async function saveAppt() {
   if (ok) closeApptForm();
 }
 async function deleteAppt(id) {
-  if (!confirm("حذف هذا الموعد؟")) return;
+  if (!(await wjAsk("حذف هذا الموعد؟"))) return;
   await apiAppt("admin_delete_appointment", { p_id: id }, "تم الحذف");
 }
 async function loadAppts() {
@@ -1186,9 +1186,17 @@ function renderHomeAppts() {
 }
 function renderAllAppts() {
   const sorted = sortAppts(appts);
+  let last = "";
   $("all-appt-list").replaceChildren(
     ...(sorted.length
-      ? sorted.map(apptCard)
+      ? sorted.flatMap((a, i) => {
+          const n = (apptDay(a.appt_date) - todayStart()) / 864e5;
+          const k = n < 0 ? "منتهية" : n < 7 ? "خلال أسبوع" : "لاحقاً";
+          const first = !i || k !== last;
+          last = k;
+          const card = apptCard(a, i);
+          return first ? [h("li", { class: "appt-group", text: k }), card] : [card];
+        })
       : [h("li", { class: "appt-empty", text: "لا توجد مواعيد بعد" })]),
   );
 }

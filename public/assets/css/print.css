@@ -1,2 +1,3 @@
 /* طباعة كل صفحات الموقع على A4 بهوامش ثابتة */
-@page { size: A4; margin: 10mm; }
+@page { size: A4; margin: 0; }
+html:not(.gen-printing) body { padding: 10mm; }

@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#1F7FB8">
 <title>واجبات باچر - الإدارة</title>
 <link rel="icon" type="image/webp" sizes="512x512" href="../images/logo.webp">
-<link rel="stylesheet" href="../fonts/fonts.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/theme-sky.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/files.css?v=27.01">
+<link rel="stylesheet" href="../fonts/fonts.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/theme-sky.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/files.css?v=27.2">
 <style>
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;min-height:100dvh}
 .page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
@@ -29,8 +29,11 @@ main{max-width:760px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
 .wjf .toolbar .btn{flex:1 1 140px}
 .wjf .tab{font-size:14px}
 </style>
-<link rel="stylesheet" href="../assets/css/touch.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/print.css?v=27.01" media="print">
+<link rel="stylesheet" href="../assets/css/touch.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/print.css?v=27.2" media="print">
+<link rel="stylesheet" href="../assets/css/glass.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/responsive.css?v=27.2">
+<link rel="stylesheet" href="admin.css?v=27.2">
 </head>
 <body class="wjf">
 <header class="page-top">
@@ -55,30 +58,35 @@ main{max-width:760px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
 
 <main id="app" hidden>
   <nav class="tabs">
-    <button class="tab on" data-tab="sched" type="button">الجدول</button>
-    <button class="tab" data-tab="data" type="button">البيانات</button>
-    <button class="tab" data-tab="appts" type="button">المواعيد</button>
-      <button class="tab" data-tab="files" type="button">الملفات</button>
+    <button class="tab on" data-tab="sched" type="button"><span class="material-icons-round" aria-hidden="true">calendar_view_week</span>الجدول</button>
+    <button class="tab" data-tab="data" type="button"><span class="material-icons-round" aria-hidden="true">list_alt</span>البيانات</button>
+    <button class="tab" data-tab="appts" type="button"><span class="material-icons-round" aria-hidden="true">event</span>المواعيد</button>
+      <button class="tab" data-tab="files" type="button"><span class="material-icons-round" aria-hidden="true">folder</span>الملفات</button>
+      <a class="side-home" href="../"><span class="material-icons-round" aria-hidden="true">home</span>العودة للموقع</a>
   </nav>
 
   <section id="t-sched">
+    <h2 class="sec-h" id="h-sched">جدول الأسبوع</h2>
     <div class="chips" id="days" role="tablist" aria-label="اليوم"></div>
     <div id="lessons"></div>
     <button class="btn pri" id="save-sched" type="button" style="width:100%;margin-top:10px">حفظ جدول اليوم</button>
   </section>
 
   <section id="t-data" hidden>
+    <h2 class="sec-h" id="h-data">البيانات</h2>
     <div class="seg" id="data-kind" role="tablist"><button class="on" type="button" data-k="subs">المواد</button><button type="button" data-k="roles">المناصب</button><button type="button" data-k="pubs">الناشرون</button></div>
     <button class="btn pri" id="data-add" type="button" style="width:100%"><span class="material-icons-round">add</span>إضافة</button>
     <ul class="rows" id="data-list"></ul>
   </section>
 
   <section id="t-appts" hidden>
+    <h2 class="sec-h" id="h-appts">المواعيد</h2>
     <button class="btn pri" id="ap-add" type="button" style="width:100%"><span class="material-icons-round">add</span>إضافة موعد</button>
     <ul class="rows" id="appt-list"></ul>
   </section>
 
   <section id="t-files" hidden>
+    <h2 class="sec-h" id="h-files">الملفات</h2>
     <div class="toolbar">
       <button class="btn ghost" id="f-folder" type="button"><span class="material-icons-round">create_new_folder</span>مجلد جديد</button>
       <button class="btn pri" id="f-upload" type="button"><span class="material-icons-round">upload</span>رفع ملف</button>
@@ -92,9 +100,12 @@ main{max-width:760px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
 </main>
 <div class="wjf"><div class="toast" id="toast" role="status"></div></div>
 
-<script src="../assets/js/theme.js?v=27.01"></script>
+<script src="../assets/js/theme.js?v=27.2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../assets/js/config.js?v=27.01"></script>
-<script src="admin.js?v=27.01"></script>
+<script src="../assets/js/config.js?v=27.2"></script>
+<script src="admin.js?v=27.2"></script>
+<script src="../assets/js/find.js?v=27.2" defer></script>
+<script src="../assets/js/modal.js?v=27.2" defer></script>
+<script src="admin-ux.js?v=27.2" defer></script>
 </body>
 </html>

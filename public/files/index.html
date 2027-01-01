@@ -18,36 +18,39 @@
 <meta name="twitter:description" content="ملخصات الدروس والملفات المرفوعة لقناة واجبات باچر">
 <meta name="twitter:image" content="https://remodv.github.io/images/icon-512-v2.png">
 <link rel="canonical" href="https://remodv.github.io/files/">
-<link rel="icon" type="image/png" sizes="512x512" href="../images/icon-512-v2.png">
-<link rel="stylesheet" href="../fonts/fonts.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/styles.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/theme-sky.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/files.css?v=27.01">
-<style>
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;direction:rtl}
-.page-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--top-bg);color:var(--top-ink)}
-.page-top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:inherit;text-decoration:none}
-.page-top img{width:36px;height:36px;border-radius:50%;background:#fff}
-.page-top .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--top-btn);color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .2s}
-.page-top .icon-btn:hover{background:var(--top-btn-h)}
-.page-top .icon-btn .material-icons-round{font-size:24px}
-#view-files{max-width:720px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom));display:block}
-.material-icons-round{visibility:visible!important}
-</style>
-<link rel="stylesheet" href="../assets/css/touch.css?v=27.01">
-<link rel="stylesheet" href="../assets/css/print.css?v=27.01" media="print">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/icon-192-v2.png">
+<link rel="stylesheet" href="../fonts/fonts.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/styles.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/theme-sky.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/files.css?v=27.2">
+<link rel="stylesheet" href="page.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/touch.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/print.css?v=27.2" media="print">
+<link rel="stylesheet" href="../assets/css/glass.css?v=27.2">
+<link rel="stylesheet" href="../assets/css/responsive.css?v=27.2">
 </head>
 <body>
 <header class="page-top">
-  <a class="brand" href="./"><img src="../images/logo.webp" alt="">واجبات باچر - الملفات</a>
+  <a class="brand" href="../"><img src="../images/logo.webp" alt="">واجبات باچر</a>
   <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل المظهر"><span class="material-icons-round">dark_mode</span></button>
 </header>
+<nav class="tabbar" aria-label="التنقل">
+  <a class="tab" href="../#home"><span class="material-icons-round" aria-hidden="true">home</span>الرئيسية</a>
+  <a class="tab" href="../#new"><span class="material-icons-round" aria-hidden="true">edit_note</span>منشور</a>
+  <a class="tab" href="../#appts"><span class="material-icons-round" aria-hidden="true">event</span>المواعيد</a>
+  <a class="tab" href="../#gen"><span class="material-icons-round" aria-hidden="true">calendar_view_week</span>الجدول</a>
+  <a class="tab on" href="./"><span class="material-icons-round" aria-hidden="true">folder</span>الملفات</a>
+  <a class="side-admin" href="../admin/"><span class="material-icons-round" aria-hidden="true">admin_panel_settings</span>الإدارة</a>
+</nav>
 <main id="view-files">
+  <h2 class="page-title">الملفات</h2>
   <div id="wjf-root"></div>
 </main>
-<script src="../assets/js/theme.js?v=27.01"></script>
-<script src="../assets/js/config.js?v=27.01"></script>
-<script src="../assets/js/files-core.js?v=27.01"></script>
-<script src="../assets/js/files-mount.js?v=27.01"></script>
+<script src="../assets/js/theme.js?v=27.2"></script>
+<script src="../assets/js/config.js?v=27.2"></script>
+<script src="../assets/js/files-core.js?v=27.2"></script>
+<script src="../assets/js/files-mount.js?v=27.2"></script>
+<script src="../assets/js/find.js?v=27.2" defer></script>
+<script src="../assets/js/modal.js?v=27.2" defer></script>
 </body>
 </html>

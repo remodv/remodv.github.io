@@ -1,0 +1,120 @@
+/* Glass theme: loaded last, light and dark */
+:root{--bg:#dcebfa;--paper:rgba(255,255,255,.62);--field:rgba(255,255,255,.72);--ink:#0b2540;--muted:#37536f;--line:rgba(255,255,255,.85);--modal-line:rgba(40,100,160,.22);--modal-bg:rgba(248,252,255,.84);--top-bg:rgba(245,250,255,.92);--top-ink:#0b2540;--top-btn:rgba(255,255,255,.6);--top-btn-h:#fff;--ghost-h:rgba(40,120,190,.16);--gold-l:rgba(40,130,200,.15);--green:#0f5c96;--green-2:#1a72ad;--green-h:#0b4772;--cta-bg:#0f5c96;--cta-h:#0b4772;--cta-ink:#fff;--on-green:#fff;--gold:#1f7fb8;--track:rgba(20,90,150,.2);--glow1:#8fd0f5;--glow2:#b9b5f7;--glow3:#a8ead9;--shadow:0 10px 30px -14px rgba(20,60,110,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+:root.dark{--bg:#06101d;--paper:rgba(34,60,90,.48);--field:rgba(255,255,255,.08);--ink:#f2f8fd;--muted:#b7cbe0;--line:rgba(255,255,255,.14);--modal-line:rgba(255,255,255,.18);--modal-bg:rgba(17,34,55,.86);--top-bg:rgba(10,22,38,.93);--top-ink:#f2f8fd;--top-btn:rgba(255,255,255,.1);--top-btn-h:rgba(255,255,255,.2);--ghost-h:rgba(140,205,250,.16);--gold-l:rgba(100,190,245,.18);--green:#93d6fa;--green-2:#55b4e8;--green-h:#c9ecfd;--cta-bg:#6cc4f2;--cta-h:#9bd8f8;--cta-ink:#04202f;--on-green:#04202f;--gold:#55b4e8;--track:rgba(255,255,255,.15);--glow1:#11507e;--glow2:#3b2f78;--glow3:#0c4d4a;--shadow:0 12px 32px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.09)}
+html{background:var(--bg)}
+html body,html.dark body{background:transparent}
+body::before{content:"";position:fixed;top:0;left:0;width:100vw;height:120vh;height:100lvh;z-index:-1;pointer-events:none;will-change:transform;background:radial-gradient(55vmax 45vmax at 92% 4%,var(--glow1),transparent 70%),radial-gradient(50vmax 50vmax at 0 48%,var(--glow2),transparent 70%),radial-gradient(60vmax 45vmax at 78% 100%,var(--glow3),transparent 70%)}
+.topwrap,.page-top{background:var(--top-bg);border-bottom:1px solid var(--line)}
+.top{background:transparent;border:0;box-shadow:none}
+.tabbar,.bar{background:var(--top-bg);border:1px solid var(--line);box-shadow:var(--shadow)}
+.group,.panel,.entry,.login-card,.profile{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px}
+.profile{margin:12px 12px 14px;border:1px solid var(--line)!important;box-shadow:var(--shadow)}
+.drawer,.wjf .sheet,#gen .cell-menu{background:var(--modal-bg);border:1px solid var(--modal-line)}
+.drawer-bg{background:rgba(5,15,28,.4)}
+.btn,.dnav,.dcur,.chip,.opt,.icon-btn{border-radius:16px}
+.icon-btn,.chip{border-radius:999px}
+.btn.pri,.btn.cta-new{background:var(--cta-bg);color:var(--cta-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -12px var(--cta-bg)}
+.cta-admin{height:48px;font-size:15px;opacity:.85}
+#gen,html.dark #gen{--page-bg:transparent;background:transparent}
+#view-home,#view-appts{max-width:760px;margin-inline:auto}
+.prog i{position:relative;cursor:pointer}
+.prog i::after{content:"";position:absolute;inset:-18px 0}
+.wj-ask{width:min(360px,calc(100vw - 32px));margin:auto;padding:22px;border-radius:24px;border:1px solid var(--modal-line);background:var(--modal-bg);color:var(--ink);text-align:center}
+.wj-ask::backdrop{background:rgba(5,15,28,.45)}
+.wj-ask p{font-weight:700;margin:0 0 18px}
+.wj-ask div{display:flex;gap:10px}
+.wj-ask .btn{flex:1}
+@media (prefers-reduced-transparency:reduce){:root{--paper:#fff;--top-bg:#fff;--modal-bg:#fff}:root.dark{--paper:#112539;--top-bg:#0a1626;--modal-bg:#112539}}
+/* Generated post: site glass card */
+#result.bubble{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px 16px}
+#result.bubble::after{content:none}
+#result.bubble u{color:var(--green)}
+/* Timetable sheet: clear borders, same on screen and paper */
+#gen .sheet,#gen .sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html #gen .sheet{--text:#0b2540;--ink:#0f5c96;background:linear-gradient(160deg,#dff1fd,#fff 40%,#fff 65%,#e4f7f1)!important;color:#0b2540}
+html #gen .sheet::before{border:1mm solid #0f5c96;border-radius:5mm}
+html #gen .sheet::after{content:none}
+html #gen .sheet :is(.cell,.field,.banner){background:#fff;border:.6mm solid #0f5c96;border-radius:3mm;color:#0b2540}
+html #gen .sheet .banner{border-width:.9mm;background:#eaf5fd}
+html #gen .sheet :is(.day,.period,.footer .credit){background:#0f5c96;border:.6mm solid #093d66;border-radius:3mm;color:#fff}
+html #gen .sheet .field,html #gen .sheet .footer .credit{border-radius:999px}
+html #gen .sheet .field .tag{background:#0f5c96;color:#fff}
+html #gen .sheet .cell:not(.no-class) .v,html #gen .sheet .field [contenteditable]{color:#0b2540}
+html #gen .sheet [contenteditable]:empty::before{color:#6d859d}
+/* Light and UX: home, post steps, appointments */
+.pill.soon{animation:none}
+.pill{font-size:13px;padding:4px 14px}
+.hero{margin:14px 12px;padding:22px 18px;text-align:center;border-radius:28px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero img{border-radius:50%}
+.hero h1{font-size:18px;color:var(--green)}
+.hero small{display:block;margin-top:12px;color:var(--muted);font-weight:700}
+.hero b{display:block;font-size:24px;line-height:1.5;margin-bottom:14px}
+.hero .btn.cta-new{width:100%;max-width:none;margin:0}
+.prog i{height:auto;padding:5px 0;border-radius:999px;text-align:center;font:700 12px/1.6 Cairo,sans-serif;color:var(--muted)}
+.prog i.on{background:var(--cta-bg);color:var(--cta-ink)}
+.prog i:nth-child(1)::before{content:"التاريخ"}
+.prog i:nth-child(2)::before{content:"الدروس"}
+.prog i:nth-child(3)::before{content:"الواجبات"}
+.prog i:nth-child(4)::before{content:"الامتحانات"}
+.prog i:nth-child(5)::before{content:"الناشر"}
+#share-btn{margin-top:8px}
+.appt-group{grid-column:1/-1;list-style:none;padding:12px 16px 6px;font-weight:800;font-size:14px;color:var(--green)}
+/* Files and admin */
+.wj-find{margin:8px 0 12px;min-height:48px;border-radius:999px!important}
+ul.grid>li[hidden]{display:none!important}
+ul.grid>li,.rows>li{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.wjf .tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:12px}
+.wjf .tabs .tab{flex:1;min-height:46px;border-radius:999px;border:0;background:transparent;color:var(--ink);font-weight:800}
+.wjf .tabs .tab.on{background:var(--cta-bg);color:var(--cta-ink)}
+.wjf .seg button,.wjf .chips button{min-height:46px;border-radius:999px}
+/* Timetable: bottom-sheet subject picker and sticky actions */
+#view-gen.view.on{animation:none}
+@media screen{
+#gen .toolbar{position:sticky;top:62px;z-index:5;margin:8px;padding:8px 12px;border-radius:22px;background:var(--top-bg);border:1px solid var(--line)}
+#gen .cell-menu.on{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;left:12px!important;right:12px;top:auto!important;bottom:calc(86px + env(safe-area-inset-bottom));width:auto;max-width:640px;margin-inline:auto;max-height:55vh;padding:12px;border-radius:24px;box-shadow:var(--shadow)}
+#gen .cell-menu.on button{min-height:50px;border-radius:14px;margin:0;color:var(--ink);background:var(--field)}
+#gen .cell-menu.on button.none{grid-column:1/-1;color:var(--danger)}
+}
+/* Clear edges, weighted by element size */
+:root{--line:rgba(15,92,150,.28);--modal-line:rgba(15,92,150,.32)}
+:root.dark{--line:rgba(147,214,250,.26);--modal-line:rgba(147,214,250,.32)}
+.hero,.group,.panel,.login-card,.drawer,.tabbar,.wj-ask,#result.bubble{border:2px solid var(--line)}
+.entry,.day-note,.dnav,.dcur,ul.grid>li,.rows>li,.wjf .tabs,.btn.ghost{border:1.5px solid var(--line)}
+.chip,.opt,.icon-btn,.page-top .icon-btn,.top .icon-btn{border:1px solid var(--line)}
+.btn.pri,.btn.cta-new{border:1.5px solid rgba(255,255,255,.35)}
+.appt-list:empty::before{content:"لا توجد مواعيد بعد";display:block;padding:28px;text-align:center;color:var(--muted);font-weight:700}
+/* Print: size comes from CSS so the screen never changes */
+@media print{body::before{display:none}}
+/* Motion: opacity and transform only */
+.drawer-bg.on,.wjf .sheet{animation:wjFade .22s ease-out}
+.wj-ask[open],.wjf .sheet{animation:wjPop .25s cubic-bezier(.2,.8,.2,1)}
+#gen .cell-menu.on{animation:wjPop .22s cubic-bezier(.2,.8,.2,1)}
+#view-gen.view.on{animation:wjFade .3s ease-out}
+.entry,ul.grid>li{animation:wjPop .25s ease-out}
+details[open]>p{animation:wjPop .3s ease-out}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
+details[open]::details-content{height:auto}
+@keyframes wjFade{from{opacity:0}}
+@keyframes wjPop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){details::details-content{transition:none}}
+/* Windows: solid, centred, blurred page behind */
+:root{--modal-bg:#fff;--pick:#e8f2fb}
+:root.dark{--modal-bg:#14263d;--pick:#243d5e}
+.drawer-bg.on,.wjf-pv,.wj-ask::backdrop,body:has(#cell-menu.on)::after{background:rgba(4,12,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.drawer-bg.on,.wjf-pv:not([hidden]){align-items:center!important;justify-content:center!important}
+.drawer,.wjf .sheet,.wj-ask,html #gen .cell-menu{background:var(--modal-bg);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+body:has(#cell-menu.on){overflow:hidden}
+body:has(#cell-menu.on)::after{content:"";position:fixed;inset:0;z-index:900}
+@media screen{
+html #gen .cell-menu.on{position:fixed;top:50%!important;left:50%!important;right:auto;bottom:auto;translate:-50% -50%;width:min(560px,calc(100vw - 32px));max-height:80vh;border:2px solid var(--modal-line)}
+html #gen .cell-menu.on button{background:var(--pick);color:#0b2540;border:1px solid var(--modal-line);text-align:center;justify-content:center}
+html.dark #gen .cell-menu.on button{color:#f2f8fd}
+html #gen .cell-menu.on button.none{color:var(--danger)}
+}
+/* Window close buttons */
+.wj-x{width:44px;height:44px;margin-inline-start:auto;display:grid;place-items:center;border:1px solid var(--modal-line);border-radius:50%;background:var(--pick);color:var(--ink);font:800 18px sans-serif;cursor:pointer}
+.wj-close{width:100%;margin-top:10px}
+html #gen .cell-menu.on button.wj-x{grid-column:1/-1;justify-self:end;width:44px;min-height:44px;border-radius:50%}
+html #gen .cell-menu.on button.wj-close{grid-column:1/-1;background:transparent;border:1.5px solid var(--modal-line)}
+html #gen .cell-menu.on button.none{grid-column:auto}

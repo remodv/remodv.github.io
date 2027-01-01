@@ -1,4 +1,4 @@
-const CACHE = "wj-v27.01-r1";
+const CACHE = "wj-v27.2-r1";
 const SHELL = [
   "./",
   "./index.html",
@@ -17,6 +17,14 @@ const SHELL = [
   "./assets/css/gen.css",
   "./assets/css/print.css",
   "./assets/css/touch.css",
+  "./assets/css/glass.css",
+  "./assets/css/responsive.css",
+  "./assets/js/ux.js",
+  "./assets/js/find.js",
+  "./assets/js/modal.js",
+  "./admin/admin.css",
+  "./files/page.css",
+  "./admin/admin-ux.js",
   "./404.html",
   "./images/logo.webp",
   "./fonts/fonts.css",

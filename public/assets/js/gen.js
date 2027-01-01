@@ -159,15 +159,23 @@
     if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     if (e.key === 'Tab') { e.preventDefault(); hideMenu(true); }
   });
-  document.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('#cell-menu') && !e.target.closest('.cell')) hideMenu(false);
-  });
+  /* a tap outside only closes the menu; it never reaches what is behind */
+  document.addEventListener('click', (e) => {
+    if (!menu.classList.contains('on') || menu.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    hideMenu(false);
+  }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideMenu(true); });
   window.addEventListener('scroll', () => hideMenu(false), { passive: true });
-  window.addEventListener('resize', () => { hideMenu(false); setScale(); });
+  window.addEventListener('resize', () => {
+    if (document.documentElement.classList.contains('gen-printing')) return;
+    hideMenu(false);
+    setScale();
+  });
 
-  $('clear').addEventListener('click', () => {
-    if (!confirm('هل تريد مسح كل الحقول؟ (أسماء المُعدّين تبقى)')) return;
+  $('clear').addEventListener('click', async () => {
+    if (!(await wjAsk('هل تريد مسح كل الحقول؟ (أسماء المُعدّين تبقى)', 'مسح'))) return;
     gen.querySelectorAll('.banner [contenteditable], .field [contenteditable]').forEach((el) => { el.textContent = ''; });
     cells.forEach((c) => { valueOf(c).textContent = ''; c.classList.remove('no-class'); });
     fitAll();
@@ -175,7 +183,6 @@
   });
   $('print').addEventListener('click', () => { hideMenu(false); fitAll(); window.print(); });
   /* الطباعة: تُخفى بقية الصفحة ويبقى مسار #gen وحده، بحجم مناسب للهوامش */
-  const PRINT_SCALE = 0.9;
   let hiddenForPrint = [];
   function isolateForPrint() {
     hiddenForPrint = [];
@@ -193,7 +200,6 @@
   }
   window.addEventListener('beforeprint', () => {
     document.documentElement.classList.add('gen-printing');
-    gen.style.setProperty('--s', PRINT_SCALE);
     isolateForPrint();
     fitAll();
   });

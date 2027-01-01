@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="واجبات باچر">
 <link rel="canonical" href="https://remodv.github.io/">
-<link rel="icon" type="image/png" sizes="512x512" href="images/icon-512-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192-v2.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon-v2.png">
 <link rel="manifest" href="manifest.json">
 
@@ -28,13 +28,15 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"واجبات باچر","alternateName":"واجبات باجر","url":"https://remodv.github.io/","inLanguage":"ar"}</script>
 
-<link rel="stylesheet" href="fonts/fonts.css?v=27.01">
-<link rel="stylesheet" href="assets/css/styles.css?v=27.01">
-<link rel="stylesheet" href="assets/css/theme-sky.css?v=27.01">
-<link rel="stylesheet" href="assets/css/files.css?v=27.01">
-<link rel="stylesheet" href="assets/css/gen.css?v=27.01">
-<link rel="stylesheet" href="assets/css/touch.css?v=27.01">
-<link rel="stylesheet" href="assets/css/print.css?v=27.01" media="print">
+<link rel="stylesheet" href="fonts/fonts.css?v=27.2">
+<link rel="stylesheet" href="assets/css/styles.css?v=27.2">
+<link rel="stylesheet" href="assets/css/theme-sky.css?v=27.2">
+<link rel="stylesheet" href="assets/css/files.css?v=27.2">
+<link rel="stylesheet" href="assets/css/gen.css?v=27.2">
+<link rel="stylesheet" href="assets/css/touch.css?v=27.2">
+<link rel="stylesheet" href="assets/css/print.css?v=27.2" media="print">
+<link rel="stylesheet" href="assets/css/glass.css?v=27.2">
+<link rel="stylesheet" href="assets/css/responsive.css?v=27.2">
 </head>
 <body data-v="home">
 
@@ -53,24 +55,17 @@
 
 <main id="main">
 <section id="view-home" class="view on">
-  <div class="profile">
-    <img class="avatar" src="images/logo.webp" alt="شعار واجبات باچر" width="96" height="96">
+  <div class="col-side">
+  <div class="hero">
+    <img src="images/logo.webp" alt="شعار واجبات باچر" width="64" height="64">
     <h1>واجبات باچر</h1>
-    <p class="sub">منشور الجدول والواجبات والامتحانات لقناتك</p>
+    <small>منشور باچر</small><b id="home-next"></b>
+    <button class="btn cta-new" type="button" data-act="start"><span class="material-icons-round">edit_note</span>أنشئ المنشور</button>
   </div>
-
-  <button class="btn cta-new" type="button" data-act="start"><span class="material-icons-round">edit_note</span>منشور جديد</button>
-  <button class="btn pri big cta-print" type="button" data-act="tab" data-args='["gen"]'><span class="material-icons-round">print</span>تجهيز الجدول للطباعة</button>
-  <button class="btn pri big cta-print" type="button" data-act="tab" data-args='["files"]'><span class="material-icons-round">folder</span>الملفات</button>
-  <a class="btn big cta-print cta-admin" href="admin/"><span class="material-icons-round">admin_panel_settings</span>الإدارة</a>
   <button class="btn ghost admin-only" type="button" data-act="openMgr" style="margin:0 12px 14px;width:calc(100% - 24px)"><span class="material-icons-round">settings</span>إدارة البيانات</button>
-  <div class="group">
-    <div class="row static">
-      <span class="ico soft"><span class="material-icons-round">event</span></span>
-      <span class="body"><b>تاريخ المنشور القادم</b><small id="home-next"></small></span>
-    </div>
-  </div>
 
+  </div>
+  <div class="col-main">
   <div class="sect">
     <h2 class="sect-h">المواعيد</h2>
     <span>
@@ -90,7 +85,9 @@
     <details><summary>هل تعمل الأداة دون إنترنت؟</summary><p>نعم، يعمل المنشور والجدول بآخر بيانات محفوظة في الجهاز بعد أول فتح. أما الملفات فتحتاج إلى اتصال بالإنترنت.</p></details>
     <details><summary>هل يظهر المنشور من اليمين إلى اليسار في تيليجرام؟</summary><p>نعم، يُنسخ النص مع علامات الاتجاه، فتظهر الفواصل والأرقام والوسوم بالترتيب الصحيح.</p></details>
   </div>
-  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v27.01</b><br>إعداد وبرمجة : رضا محمد</div>
+  </div>
+  <a class="btn big cta-print cta-admin" href="admin/"><span class="material-icons-round">admin_panel_settings</span>الإدارة</a>
+  <div class="copy">حقوق الطبع والنشر محفوظة © 2026 واجبات باچر<br>الإصدار <b>v27.2</b><br>إعداد وبرمجة : رضا محمد</div>
 </section>
 
 <section id="view-appts" class="view">
@@ -148,7 +145,7 @@
   </div>
 
   <div class="step" id="step-6">
-      <div class="day-note" id="day-note-6" hidden></div><div class="bubble" id="result"></div></div>
+      <div class="day-note" id="day-note-6" hidden></div><div class="bubble" id="result"></div><button class="btn ghost big" type="button" id="share-btn"><span class="material-icons-round">share</span>مشاركة</button></div>
 </section>
 
 <section class="view" id="view-gen" aria-label="الجدول">
@@ -215,6 +212,7 @@
   <button class="tab" data-tab="appts" type="button" data-act="tab" data-args='["appts"]'><span class="material-icons-round">event</span>المواعيد</button>
   <button class="tab" data-tab="gen" type="button" data-act="tab" data-args='["gen"]'><span class="material-icons-round">calendar_view_week</span>الجدول</button>
   <button class="tab" data-tab="files" type="button" data-act="tab" data-args='["files"]'><span class="material-icons-round">folder</span>الملفات</button>
+  <a class="side-admin" href="admin/"><span class="material-icons-round" aria-hidden="true">admin_panel_settings</span>الإدارة</a>
 </nav>
 <div class="drawer-bg" id="drawer-bg" data-act="closeSheet">
   <div class="drawer" data-stop="">
@@ -314,11 +312,14 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/config.js?v=27.01"></script>
-<script src="assets/js/app.js?v=27.01" defer></script>
-<script src="assets/js/files-core.js?v=27.01" defer></script>
-<script src="assets/js/gen.js?v=27.01" defer></script>
-<script src="assets/js/nav-extra.js?v=27.01" defer></script>
-<script src="assets/js/click-actions.js?v=27.01" defer></script>
+<script src="assets/js/config.js?v=27.2"></script>
+<script src="assets/js/app.js?v=27.2" defer></script>
+<script src="assets/js/files-core.js?v=27.2" defer></script>
+<script src="assets/js/gen.js?v=27.2" defer></script>
+<script src="assets/js/ux.js?v=27.2" defer></script>
+<script src="assets/js/nav-extra.js?v=27.2" defer></script>
+<script src="assets/js/click-actions.js?v=27.2" defer></script>
+<script src="assets/js/find.js?v=27.2" defer></script>
+<script src="assets/js/modal.js?v=27.2" defer></script>
 </body>
 </html>
